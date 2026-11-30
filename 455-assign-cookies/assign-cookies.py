@@ -1,28 +1,20 @@
-from collections import defaultdict
 class Solution:
     def findContentChildren(self, g: list[int], s: list[int]) -> int:
-        # greedy is essentially how can i make a decision right now, without
-        # reducing my ability to make correct choices in future
-        myMap = defaultdict(int)
-        def minVialble(currentGreed):
-            currVialbe = float('inf')
-            for size,frq in myMap.items():
-                if frq > 0 and size >= currentGreed:
-                    currVialbe = min(currVialbe,size)
-    
-            return currVialbe
+        greed = sorted(g)
+        size = sorted(s)
 
-
-        for size in s:
-            myMap[size] += 1
-        
-        # now at each point pick the smallest viable cookie
+        i,j = 0,0
         count = 0
-        for i in range(len(g)):
-            # find the min viable cookie for this child 
-            viable = minVialble(g[i])
-            if viable != float('inf'):
-                count+=1
-                myMap[viable]-=1
+        while i < len(greed) and j < len(size):
+            # if it matches the gread factor
+            if greed[i] <= size[j]:
+                i+=1
+                j+=1
+                count += 1
+            else:
+                j+=1
         
+        # at this point we either have looped through all the children or have ran 
+        # out of cookies and can safely return
+
         return count
