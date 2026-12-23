@@ -5,11 +5,10 @@ class Solution:
         
         def bfs(startNodes,fresh):
             q = deque(startNodes)
-            #seen = set()
+            seen = set()
             dirc = [(1,0),(0,1),(-1,0),(0,-1)]
             flipped = 0
             ans = 0
-            seen = set()
             while q:
                 i,j,d = q.popleft()
                 # bounds check
@@ -23,6 +22,8 @@ class Solution:
                 seen.add((i,j))
                 if grid[i][j] == 1:
                     flipped += 1
+                    grid[i][j] = 1
+
                 ans = max(ans,d)
 
                 for di,dj in dirc:
