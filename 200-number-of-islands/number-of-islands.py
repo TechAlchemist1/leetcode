@@ -5,11 +5,8 @@ class Solution:
             i,j = node
             if i < 0 or j < 0 or i >= len(grid) or j >= len(grid[i]):
                 return 
-            
             if grid[i][j] == "0":
                 return
-            
-            
             grid[i][j] = "0"
             # dfs out as par as possible
 
@@ -21,7 +18,7 @@ class Solution:
         ans = 0
         for i in range(len(grid)):
             for j in range(len(grid[i])):
-                if (i,j) not in seen and grid[i][j] == "1":
+                if grid[i][j] == "1":
                     ans += 1
                     dfs((i,j))
         return ans
