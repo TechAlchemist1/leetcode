@@ -3,7 +3,7 @@ class Solution:
         # a method that returns the sum of the connected componenet
 
         def dfs(i,j):
-            if i < 0 or j < 0 or i >= len(grid) or j >= len(grid[0]):
+            if i < 0 or j < 0 or i >= len(grid) or j >= len(grid[i]):
                 return 0
             if grid[i][j] == 0:
                 return 0
