@@ -9,9 +9,7 @@ class Solution:
             if grid[i][j] == "0":
                 return
             
-            if node in seen:
-                return
-            seen.add(node)
+            
             grid[i][j] = "0"
             # dfs out as par as possible
 
