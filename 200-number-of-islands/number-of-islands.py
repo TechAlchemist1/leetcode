@@ -12,7 +12,7 @@ class Solution:
             if node in seen:
                 return
             seen.add(node)
-            grid[i][j] = "1"
+            grid[i][j] = "0"
             # dfs out as par as possible
 
             dfs((i+1,j))
