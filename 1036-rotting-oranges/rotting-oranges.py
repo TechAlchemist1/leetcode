@@ -9,15 +9,12 @@ class Solution:
             dirc = [(0,1),(1,0),(-1,0),(0,-1)]
             flipped = 0
             ans = 0
-            seen = set()
+            #seen = set()
             while q:
                 i,j,d = q.popleft()
-                if (i,j) in seen:
-                    continue
-                seen.add((i,j))
-                if grid[i][j] == 1:
-                    flipped += 1
-                
+                # if (i,j) in seen:
+                #     continue
+                # seen.add((i,j)) 
                 ans = max(ans,d)
                 for di,dj in dirc:
                     ni,nj = i + di, dj + j
@@ -25,6 +22,10 @@ class Solution:
                         continue
                     if grid[ni][nj] == 0:
                         continue
+                    if grid[ni][nj] == 2:
+                        continue
+                    flipped += 1
+                    grid[ni][nj] = 2
                     q.append((ni,nj,d+1))
 
             if flipped == tc:
