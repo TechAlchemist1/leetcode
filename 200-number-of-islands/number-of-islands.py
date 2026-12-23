@@ -1,6 +1,5 @@
 class Solution:
     def numIslands(self, grid: List[List[str]]) -> int:
-        seen = set()
         def dfs(node):
             i,j = node
             if i < 0 or j < 0 or i >= len(grid) or j >= len(grid[i]):
