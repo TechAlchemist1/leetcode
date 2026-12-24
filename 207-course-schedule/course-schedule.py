@@ -26,7 +26,7 @@ class Solution:
             for nei in graph[node]:
                 if not dfs(nei,newPath):
                     return False
-                optimize.add(nei)
+            optimize.add(node)
             return True
         
         # loop over all starting points
