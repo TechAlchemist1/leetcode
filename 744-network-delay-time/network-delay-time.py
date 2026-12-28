@@ -29,7 +29,6 @@ class Solution:
         for i in range(1,n+1):
             if i not in sol:
                 sol[i] = -1
-        print(sol)
         if -1 in sol.values():
             return -1
         return max(sol.values())
