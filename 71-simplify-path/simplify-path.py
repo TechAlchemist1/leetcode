@@ -5,7 +5,6 @@ class Solution:
         newPath = path.split("/")
         
         for i in range(len(newPath)-1,-1,-1):
-            print(stk)
             # before inserting check if the last value was a skip
             # skip it do not add
             if newPath[i] == "." or newPath[i] == "":
